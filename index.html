@@ -3,364 +3,805 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KUTRAL LABS — Software para academias y comunidades</title>
-<meta name="description" content="Kutral Labs: software propio para academias, entrenadores y comunidades. Apps hechas en el gimnasio, probadas en el gimnasio.">
-<meta property="og:title" content="KUTRAL LABS">
-<meta property="og:description" content="Software propio para academias, entrenadores y comunidades.">
+<title>KUTRAL LABS — Apps y temporizador para academias</title>
+<meta name="description" content="KUTRAL LABS: apps de gestión para academias y comunidades. Alumnos, cuotas, asistencia y graduaciones en un solo lugar. Y el temporizador de rounds, a tu medida.">
+<meta name="theme-color" content="#080808">
+<link rel="canonical" href="https://kutrallabs.com.ar">
+<meta property="og:title" content="KUTRAL LABS — Apps y temporizador para academias">
+<meta property="og:description" content="Ordená tu academia sin perder tu identidad. Gestión, alumnos y graduaciones + temporizador de rounds. Hecho en el tatami.">
 <meta property="og:image" content="img/kutral_logo_rect.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kutrallabs.com.ar">
 <meta property="og:site_name" content="KUTRAL LABS">
+<meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@kutral.labs">
+<meta name="twitter:title" content="KUTRAL LABS — Apps y temporizador para academias">
+<meta name="twitter:description" content="Gestión, alumnos y graduaciones + temporizador de rounds. Hecho en el tatami.">
+<meta name="twitter:image" content="img/kutral_logo_rect.png">
 <link rel="icon" type="image/png" href="img/kutral_logo_rect.png">
 <link rel="apple-touch-icon" href="img/kutral_logo_rect.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Bebas+Neue&display=swap');
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg: #080808;
-    --bg2: #121212;
-    --card: #161616;
-    --line: #262626;
+    --bg: #070708;
+    --bg2: #0c0c0e;
+    --panel: #101013;
+    --card: #141417;
+    --line: #25252a;
+    --line-soft: #1b1b20;
     --red: #d62828;
-    --red-soft: #ff4b4b;
-    --txt: #f5f5f5;
-    --muted: #969696;
+    --red-soft: #ff5252;
+    --txt: #f4f4f5;
+    --muted: #9c9ca4;
+    --gold: #d4af37;
   }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     background: var(--bg);
     color: var(--txt);
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   img { max-width: 100%; display: block; }
-  a { color: inherit; }
+  a { color: inherit; text-decoration: none; }
 
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-  /* ---------- HERO ---------- */
-  header {
-    position: relative;
-    text-align: center;
-    padding: 70px 22px 60px;
-    background:
-      radial-gradient(ellipse at 50% -10%, rgba(214,40,40,.28), transparent 60%),
-      var(--bg);
-    border-bottom: 1px solid var(--line);
-    overflow: hidden;
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(7,7,8,.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
   }
-  .kicker {
-    font-size: 13px; letter-spacing: .45em; text-transform: uppercase;
-    color: var(--red-soft); font-weight: 700; margin-bottom: 26px;
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; gap: 26px;
   }
-  .logo-circle {
-    width: 190px; height: 190px; border-radius: 50%;
-    margin: 0 auto 26px; object-fit: cover;
-    border: 4px solid var(--red);
-    box-shadow: 0 0 60px rgba(214,40,40,.45);
-  }
-  h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(52px, 12vw, 92px);
-    letter-spacing: .04em; line-height: 1;
-    text-shadow: 0 0 50px rgba(214,40,40,.4);
-  }
-  h1 span { color: var(--red-soft); }
-  .bar { width: 150px; height: 6px; background: var(--red); border-radius: 4px; margin: 24px auto; }
-  .tagline { color: var(--muted); font-size: clamp(16px, 4vw, 20px); max-width: 560px; margin: 0 auto; }
-  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+  .brand img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--red); object-fit: cover; }
+  .brand span { font-family: 'Bebas Neue', sans-serif; font-size: 23px; letter-spacing: .08em; }
+  .brand span b { color: var(--red-soft); font-weight: 400; }
+  .nav-links { display: flex; gap: 26px; margin-left: auto; }
+  .nav-links a { font-size: 14px; color: var(--muted); transition: color .18s; }
+  .nav-links a:hover { color: var(--txt); }
   .btn {
-    display: inline-block; padding: 14px 30px; border-radius: 40px;
-    font-weight: 700; font-size: 15px; text-decoration: none;
-    transition: .2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 26px; border-radius: 40px;
+    font-weight: 600; font-size: 14.5px;
+    transition: transform .18s, background .18s, border-color .18s, box-shadow .18s;
+    border: 1px solid transparent; cursor: pointer;
   }
   .btn-primary { background: var(--red); color: #fff; }
-  .btn-primary:hover { background: var(--red-soft); transform: translateY(-2px); }
-  .btn-ghost { border: 1px solid var(--line); color: var(--txt); }
-  .btn-ghost:hover { border-color: var(--red); color: var(--red-soft); }
+  .btn-primary:hover { background: var(--red-soft); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(214,40,40,.35); }
+  .btn-ghost { border-color: var(--line); color: var(--txt); }
+  .btn-ghost:hover { border-color: var(--red); color: var(--red-soft); transform: translateY(-2px); }
+  .btn-sm { padding: 10px 20px; font-size: 13.5px; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative;
+    padding: 76px 0 64px;
+    background:
+      radial-gradient(900px 480px at 78% -6%, rgba(214,40,40,.20), transparent 65%),
+      radial-gradient(700px 420px at 8% 8%, rgba(214,40,40,.07), transparent 70%),
+      var(--bg);
+    border-bottom: 1px solid var(--line-soft);
+    overflow: hidden;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 48px; align-items: center; }
+  .kicker {
+    font-size: 12px; letter-spacing: .32em; text-transform: uppercase;
+    color: var(--red-soft); font-weight: 700; margin-bottom: 20px;
+  }
+  h1, h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400; letter-spacing: .02em; line-height: 1;
+  }
+  h1 { font-size: clamp(46px, 7.2vw, 78px); }
+  h1 .accent {
+    color: var(--red-soft);
+    background: linear-gradient(var(--red), var(--red)) left bottom / 100% 7px no-repeat;
+    padding-bottom: 4px;
+  }
+  .hero .lead {
+    color: var(--muted); font-size: clamp(16px, 2.1vw, 18px);
+    max-width: 520px; margin-top: 20px;
+  }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .hero-mini {
+    display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px;
+    list-style: none; color: var(--muted); font-size: 13.5px;
+  }
+  .hero-mini li { display: flex; align-items: center; gap: 8px; }
+  .hero-mini li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+
+  .hero-art { position: relative; padding: 10px 0 46px; }
+  .art-card {
+    border-radius: 16px; overflow: hidden;
+    border: 2px solid var(--line);
+    background: var(--card);
+    box-shadow: 0 26px 60px rgba(0,0,0,.65);
+  }
+  .art-main { transform: rotate(-1.4deg); border-color: #33333a; }
+  .art-main img { aspect-ratio: 14 / 10; object-fit: cover; }
+  .art-float {
+    width: 78%; margin: -58px 0 0 auto; position: relative; z-index: 2;
+    transform: rotate(2deg); border-color: var(--red);
+    box-shadow: 0 24px 50px rgba(0,0,0,.75), 0 0 34px rgba(214,40,40,.16);
+  }
+  .art-float img { aspect-ratio: 2.1 / 1; object-fit: cover; }
+  .art-float figcaption {
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--red-soft); font-weight: 700; padding: 9px 14px;
+    background: #0d0d10; border-top: 1px solid var(--line);
+  }
+  .art-badge {
+    position: absolute; left: -6px; bottom: 6px; z-index: 3;
+    background: #0d0d10; border: 1px solid var(--line);
+    border-radius: 30px; padding: 8px 16px;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); box-shadow: 0 10px 26px rgba(0,0,0,.6);
+  }
+  .art-badge b { color: var(--txt); font-weight: 600; }
+
+  /* ---------- STRIP ---------- */
+  .strip { border-bottom: 1px solid var(--line-soft); background: var(--bg2); }
+  .strip-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .strip-item { padding: 26px 12px; text-align: center; border-left: 1px solid var(--line-soft); }
+  .strip-item:first-child { border-left: none; }
+  .strip-item .num { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--txt); line-height: 1; }
+  .strip-item .num i { color: var(--red-soft); font-style: normal; }
+  .strip-item .lbl { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
 
   /* ---------- SECCIONES ---------- */
-  section { padding: 70px 0; border-bottom: 1px solid var(--line); }
-  .sec-kicker { font-size: 12px; letter-spacing: .35em; text-transform: uppercase; color: var(--red-soft); font-weight: 700; }
-  h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(34px, 7vw, 54px); letter-spacing: .03em; line-height: 1.05;
-    margin: 10px 0 22px;
-  }
+  section { padding: 84px 0; border-bottom: 1px solid var(--line-soft); scroll-margin-top: 84px; }
+  .eyebrow { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--red-soft); font-weight: 700; }
+  h2 { font-size: clamp(36px, 6vw, 60px); margin: 12px 0 20px; }
+  h2 .accent { color: var(--red-soft); }
   .lead { color: var(--muted); font-size: 17px; max-width: 640px; }
+  .sec-head { max-width: 760px; }
 
-  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 34px; }
-  .card {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 18px; padding: 26px;
+  /* ---------- PILARES ---------- */
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 48px; border-top: 1px solid var(--line); }
+  .pillar {
+    padding: 32px 34px 30px 0;
+    border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: 64px 1fr; gap: 6px 18px;
+    align-items: start;
   }
-  .card .ico { font-size: 30px; margin-bottom: 12px; }
-  .card h3 { font-size: 18px; margin-bottom: 8px; }
-  .card p { color: var(--muted); font-size: 14.5px; }
+  .pillar:nth-child(odd) { border-right: 1px solid var(--line); padding-right: 40px; }
+  .pillar:nth-child(even) { padding-left: 40px; }
+  .pillar .n { font-family: 'Bebas Neue', sans-serif; font-size: 46px; color: var(--red); line-height: .9; }
+  .pillar h3 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: .04em; }
+  .pillar p { grid-column: 2; color: var(--muted); font-size: 14.5px; }
 
-  /* ---------- SIGNIFICADO ---------- */
-  .name-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 30px; }
-  .name-card {
-    border-radius: 18px; padding: 30px;
-    background: var(--bg2); border: 1px solid var(--line);
+  /* ---------- MIRADAS ---------- */
+  .miradas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 44px; }
+  .mirada {
+    background: linear-gradient(180deg, var(--panel), #0b0b0d);
+    border: 1px solid var(--line); border-radius: 20px; padding: 30px;
   }
-  .name-card.kutral { border-color: var(--red); }
-  .name-card h3 {
-    font-family: 'Bebas Neue', sans-serif; font-size: 42px;
-    letter-spacing: .05em; margin-bottom: 12px;
+  .mirada .role { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red-soft); font-weight: 700; }
+  .mirada h3 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: .04em; margin: 4px 0 16px; }
+  .mirada ul { list-style: none; display: grid; gap: 11px; margin-top: 20px; }
+  .mirada li { font-size: 14.5px; color: #d0d0d5; display: flex; gap: 11px; }
+  .mirada li::before { content: ''; width: 7px; height: 7px; margin-top: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+
+  .mini-ui {
+    background: #0a0a0c; border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; margin-top: 6px;
   }
-  .name-card.kutral h3 { color: var(--red-soft); }
-  .name-card p { color: var(--muted); font-size: 15px; }
+  .mini-ui .bar { display: flex; gap: 6px; margin-bottom: 16px; }
+  .mini-ui .bar i { width: 7px; height: 7px; border-radius: 50%; background: #333; display: block; }
+  .mini-ui .bar i:first-child { background: var(--red); }
+  .mini-user { display: flex; align-items: center; gap: 13px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); }
+  .mini-user .av {
+    width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+    background: radial-gradient(circle at 35% 30%, #3a3a42, #17171b);
+    border: 2px solid var(--red); display: grid; place-items: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 19px; color: var(--red-soft);
+  }
+  .mini-user strong { display: block; font-size: 14.5px; letter-spacing: .04em; }
+  .mini-user span { font-size: 12px; color: var(--muted); }
+  .mini-row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+  .mini-row b { color: var(--txt); font-weight: 500; }
+  .mini-belt { display: flex; align-items: center; gap: 9px; margin-top: 13px; font-size: 12px; color: var(--muted); }
+  .mini-belt .chip { padding: 3px 11px; border-radius: 20px; color: #fff; font-weight: 600; font-size: 11.5px; }
+  .mini-belt .arrow { color: var(--red-soft); }
+  .shot-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); margin-top: 6px; }
+  .shot-frame img { width: 100%; aspect-ratio: 14/10; object-fit: cover; }
+  .cap { font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center; letter-spacing: .04em; }
 
   /* ---------- APPS ---------- */
   .app {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 34px;
-    align-items: center; margin-top: 38px;
+    display: grid; grid-template-columns: 1.02fr .98fr; gap: 44px;
+    align-items: center; padding: 38px 0; border-top: 1px solid var(--line-soft);
   }
-  .app:nth-child(even) .shot { order: 2; }
-  .shot {
-    border-radius: 16px; overflow: hidden;
-    border: 3px solid var(--red);
-    box-shadow: 0 18px 50px rgba(0,0,0,.6);
-    background: var(--card);
+  .app:first-of-type { border-top: none; }
+  .app:nth-of-type(even) .shot { order: 2; }
+  .shot { border-radius: 16px; overflow: hidden; border: 2px solid var(--line); background: var(--card); box-shadow: 0 20px 46px rgba(0,0,0,.5); }
+  .shot img { width: 100%; aspect-ratio: 14/10; object-fit: cover; }
+  .app .role { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--red-soft); font-weight: 700; }
+  .app h3 { font-family: 'Bebas Neue', sans-serif; font-size: 40px; letter-spacing: .03em; margin: 4px 0 6px; }
+  .app p { color: var(--muted); font-size: 15px; }
+  .app .stats { display: flex; gap: 22px; margin-top: 16px; flex-wrap: wrap; }
+  .app .stats div { display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; color: var(--muted); }
+  .app .stats b { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--txt); font-weight: 400; }
+  .app .tag {
+    display: inline-block; background: rgba(214,40,40,.12); color: var(--red-soft);
+    font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    padding: 5px 13px; border-radius: 20px; margin-top: 16px;
   }
-  .shot img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 14/10; }
-  .app h3 { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: .03em; }
-  .app .role { color: var(--red-soft); font-size: 13px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-  .app p { color: var(--muted); font-size: 15.5px; margin-top: 10px; }
-  .app .tag { display: inline-block; background: rgba(214,40,40,.15); color: var(--red-soft);
-    font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-top: 16px; }
 
-  /* ---------- TIMELINE ---------- */
-  .timeline { margin-top: 34px; border-left: 3px solid var(--red); padding-left: 26px; }
-  .tl-item { position: relative; padding-bottom: 28px; }
-  .tl-item::before {
-    content: ''; position: absolute; left: -34px; top: 6px;
-    width: 15px; height: 15px; border-radius: 50%;
-    background: var(--red); border: 3px solid var(--bg);
+  /* ---------- TIMER ---------- */
+  .timer-sec {
+    background:
+      radial-gradient(800px 500px at 50% 0%, rgba(214,40,40,.18), transparent 68%),
+      linear-gradient(180deg, #0b0708, #070708);
+    position: relative;
   }
-  .tl-year { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--red-soft); letter-spacing: .05em; }
-  .tl-item p { color: var(--muted); font-size: 15.5px; }
+  .timer-badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700;
+    color: var(--red-soft);
+  }
+  .timer-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--red-soft); box-shadow: 0 0 14px var(--red-soft); }
+  .timer-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: end; margin-top: 14px; }
+  .timer-features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+  .tfeat {
+    background: rgba(16,16,19,.8); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+  }
+  .tfeat .ic { font-size: 22px; margin-bottom: 10px; }
+  .tfeat h3 { font-size: 14.5px; margin-bottom: 5px; letter-spacing: .02em; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .tfeat p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .timer-cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .timer-note { font-size: 12.5px; color: var(--muted); }
+  .timer-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 42px; }
+  .tcard { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--card); transition: transform .2s, border-color .2s; }
+  .tcard:hover { transform: translateY(-4px); border-color: rgba(214,40,40,.5); }
+  .tcard img { width: 100%; aspect-ratio: 2.1/1; object-fit: cover; }
+  .tcard figcaption { padding: 11px 14px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line-soft); }
+  .tcard figcaption b { color: var(--txt); font-weight: 600; display: block; font-size: 13px; }
+
+  /* ---------- CÓMO ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+  .step { padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; position: relative; }
+  .step .n {
+    font-family: 'Bebas Neue', sans-serif; font-size: 54px; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px var(--red); margin-bottom: 12px;
+  }
+  .step h3 { font-size: 17px; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--muted); }
+  .steps-cta { margin-top: 32px; }
+
+  /* ---------- FAQ ---------- */
+  .faq { margin-top: 40px; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    list-style: none; cursor: pointer; padding: 22px 44px 22px 0; position: relative;
+    font-size: 16px; font-weight: 500; transition: color .18s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+    font-size: 26px; font-weight: 300; color: var(--red-soft); line-height: 1;
+    transition: transform .2s;
+  }
+  details[open] summary::after { content: '−'; }
+  summary:hover { color: var(--red-soft); }
+  details p { padding: 0 40px 22px 0; color: var(--muted); font-size: 14.5px; max-width: 800px; }
 
   /* ---------- CONTACTO ---------- */
-  #contacto { text-align: center; background: radial-gradient(ellipse at 50% 120%, rgba(214,40,40,.2), transparent 65%); }
-  #contacto .lead { margin: 0 auto; }
-
-  footer { padding: 34px 0 60px; text-align: center; color: #5c5c5c; font-size: 13px; }
-  footer .brand { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--muted); letter-spacing: .1em; }
-  footer a { color: var(--red-soft); text-decoration: none; }
-
-  @media (max-width: 720px) {
-    .app { grid-template-columns: 1fr; gap: 18px; }
-    .app:nth-child(even) .shot { order: 0; }
-    section { padding: 52px 0; }
+  #contacto {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 115%, rgba(214,40,40,.22), transparent 62%), var(--bg);
   }
+  #contacto .lead { margin: 0 auto; }
+  #contacto h2 { font-size: clamp(40px, 7vw, 66px); }
+  .contact-form { max-width: 540px; margin: 34px auto 0; display: grid; gap: 13px; text-align: left; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg2); color: var(--txt); font-family: inherit; font-size: 15px;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--red); }
+  .contact-form button { justify-self: start; margin-top: 2px; }
+  .form-note { font-size: 12px; color: #6b6b73; text-align: center; margin-top: 4px; }
 
-  /* ---------- WHATSAPP FLOTANTE ---------- */
+  footer { padding: 44px 0 70px; background: var(--bg); }
+  .foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; flex-wrap: wrap; padding-bottom: 26px; border-bottom: 1px solid var(--line-soft); }
+  .foot-brand { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: .08em; }
+  .foot-brand span { color: var(--red-soft); }
+  .foot-brand p { font-family: 'Inter', sans-serif; font-size: 12.5px; letter-spacing: 0; color: var(--muted); margin-top: 4px; }
+  .foot-links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .foot-links a:hover { color: var(--red-soft); }
+  .foot-bottom { padding-top: 22px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: #909099; }
+  .foot-bottom a { color: var(--red-soft); }
+
+  /* ---------- WHATSAPP ---------- */
   .whatsapp-float {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    z-index: 1000;
-    background: #25d366;
-    color: #fff;
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 30px;
-    text-decoration: none;
-    box-shadow: 0 4px 20px rgba(37,211,102,.35);
+    position: fixed; bottom: 22px; right: 22px; z-index: 1000;
+    background: #25d366; color: #fff; width: 54px; height: 54px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 27px; box-shadow: 0 4px 20px rgba(37,211,102,.35);
     transition: transform .2s, box-shadow .2s;
   }
-  .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(37,211,102,.5); }
+  .whatsapp-float:hover { transform: translateY(-3px); box-shadow: 0 6px 26px rgba(37,211,102,.5); }
 
-  /* ---------- NUMEROS / SOCIAL PROOF ---------- */
-  .numbers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; margin-top: 34px; }
-  .number-card { text-align: center; padding: 30px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
-  .number-card .num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--red-soft); margin-bottom: 6px; line-height: 1; }
-  .number-card .lbl { color: var(--muted); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
-
-  /* ---------- FORMULARIO ---------- */
-  .contact-form { max-width: 560px; margin: 24px auto 0; display: grid; gap: 14px; }
-  .contact-form input, .contact-form textarea { width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--txt); font-family: inherit; font-size: 15px; }
-  .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--red); }
-  .contact-form button.btn-primary { width: auto; padding: 14px 32px; justify-self: start; }
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero { padding: 52px 0 46px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+    .hero-art { max-width: 560px; margin: 0 auto; width: 100%; }
+    .pillars { grid-template-columns: 1fr; }
+    .pillar:nth-child(odd) { border-right: none; padding-right: 0; }
+    .pillar:nth-child(even) { padding-left: 0; }
+    .miradas { grid-template-columns: 1fr; }
+    .app { grid-template-columns: 1fr; gap: 20px; }
+    .app:nth-of-type(even) .shot { order: 0; }
+    .timer-head { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+    .timer-features { grid-template-columns: 1fr 1fr; }
+    .timer-gallery { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+  }
+  @media (max-width: 560px) {
+    .strip-grid { grid-template-columns: 1fr 1fr; }
+    .strip-item:nth-child(3) { border-left: none; }
+    .strip-item:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+    .strip-item .num { font-size: 34px; }
+    .art-float { width: 90%; margin-top: -42px; }
+    .art-badge { display: none; }
+    .pillar { grid-template-columns: 52px 1fr; padding: 24px 0; }
+    .pillar .n { font-size: 38px; }
+    .timer-features { grid-template-columns: 1fr; }
+    .mirada, .step { padding: 24px; }
+    .foot-top { flex-direction: column; }
+    .btn { padding: 12px 22px; }
+  }
+  @media (max-width: 400px) {
+    .nav-inner { gap: 10px; padding: 10px 14px; }
+    .brand { gap: 8px; }
+    .brand img { width: 32px; height: 32px; }
+    .brand span { font-size: 19px; }
+    .btn-sm { padding: 9px 14px; font-size: 12.5px; }
+    .wrap { padding: 0 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "KUTRAL LABS",
+  "url": "https://kutrallabs.com.ar",
+  "logo": "https://kutrallabs.com.ar/img/kutral_logo_rect.png",
+  "description": "Apps de gestión para academias y comunidades, y temporizador de rounds para entrenar.",
+  "sameAs": ["https://www.instagram.com/kutral.labs/"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "telephone": "+54-2920-205935",
+    "email": "isaiasreyesbjj@gmail.com",
+    "areaServed": "AR",
+    "availableLanguage": "es"
+  }
+}
+</script>
 </head>
 <body>
 
-<header>
-  <div class="kicker">Presentamos</div>
-  <img class="logo-circle" src="img/kutral_logo.jpg" alt="Kutral Labs">
-  <h1>KUTRAL <span>LABS</span></h1>
-  <div class="bar"></div>
-  <p class="tagline">Software propio para academias, entrenadores y comunidades.</p>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="#apps">Ver nuestras apps</a>
-    <a class="btn btn-ghost" href="#contacto">Hablar con nosotros</a>
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Kutral Labs, inicio">
+      <img src="img/logo_circle.webp" alt="Logo Kutral Labs" width="38" height="38">
+      <span>KUTRAL <b>LABS</b></span>
+    </a>
+    <div class="nav-links">
+      <a href="#que-hacemos">Qué hacemos</a>
+      <a href="#apps">Apps</a>
+      <a href="#timer">Temporizador</a>
+      <a href="#preguntas">Preguntas</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/542920205935?text=Hola%20Kutral%20Labs%2C%20quiero%20pedir%20una%20demo" target="_blank" rel="noopener">Pedí tu demo</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<main id="main">
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Software para academias y comunidades</p>
+      <h1>Ordená tu academia sin perder tu <span class="accent">identidad</span>.</h1>
+      <p class="lead">Alumnos, asistencia, cuotas y graduaciones en un solo lugar. Y un temporizador de rounds hecho para el tatami, no para la oficina.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/542920205935?text=Hola%20Kutral%20Labs%2C%20quiero%20pedir%20una%20demo" target="_blank" rel="noopener">Pedí tu demo</a>
+        <a class="btn btn-ghost" href="#timer">Ver el temporizador</a>
+      </div>
+      <ul class="hero-mini">
+        <li>Hecho en el tatami</li>
+        <li>Probado en academias reales</li>
+        <li>Tu marca adelante</li>
+      </ul>
+    </div>
+
+    <div class="hero-art">
+      <figure class="art-card art-main">
+        <img src="img/ikigai_panel.webp" alt="Panel de gestión de una academia en Kutral Labs" width="1200" height="873" fetchpriority="high">
+      </figure>
+      <figure class="art-card art-float">
+        <img src="img/timer_trabajo.webp" alt="Temporizador de rounds Kutral en pleno entrenamiento" width="1100" height="520" loading="lazy">
+        <figcaption>Temporizador · APK</figcaption>
+      </figure>
+      <div class="art-badge"><b>Kutral Labs</b> · Viedma, AR</div>
+    </div>
   </div>
 </header>
 
-<!-- QUÉ HACEMOS -->
+<!-- ============ NÚMEROS ============ -->
+<div class="strip" aria-label="Datos reales">
+  <div class="wrap">
+    <div class="strip-grid">
+      <div class="strip-item"><div class="num">151</div><div class="lbl">alumnos activos</div></div>
+      <div class="strip-item"><div class="num">33</div><div class="lbl">clases por semana</div></div>
+      <div class="strip-item"><div class="num">3</div><div class="lbl">apps en uso</div></div>
+      <div class="strip-item"><div class="num"><i>2026</i></div><div class="lbl">en producción</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUÉ HACEMOS ============ -->
 <section id="que-hacemos">
   <div class="wrap">
-    <div class="sec-kicker">01 · Qué hacemos</div>
-    <h2>Creamos apps a medida<br>para tu comunidad</h2>
-    <p class="lead">Sistemas de gestión, inscripciones, rutinas y seguimiento, pensados para academias y entrenadores que quieren dejar la planilla y el cuaderno.</p>
+    <div class="sec-head">
+      <div class="eyebrow">Qué es Kutral</div>
+      <h2>Gestión, comunidad, progreso <br>y <span class="accent">legado</span>.</h2>
+      <p class="lead">Nació desde la lógica real del tatami: resolver lo de todos los días sin sumar planillas, grupos de WhatsApp ni cuadernos sueltos.</p>
+    </div>
 
-    <div class="grid3">
-      <div class="card">
-        <div class="ico">📋</div>
-        <h3>Gestión completa</h3>
-        <p>Alumnos, profesores, cuotas y cobros en un solo lugar. Sin planillas compartidas ni cuadernos perdidos.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="n">01</div>
+        <h3>Gestión</h3>
+        <p>Alumnos, cuotas, asistencia y reportes en un solo panel. Lo que antes vivía en cinco lugares, ahora está en uno.</p>
       </div>
-      <div class="card">
-        <div class="ico">💪</div>
-        <h3>Rutinas y seguimiento</h3>
-        <p>Entrenadores que arman, entregan y controlan rutinas. Alumnos que ven su progreso real.</p>
+      <div class="pillar">
+        <div class="n">02</div>
+        <h3>Comunidad</h3>
+        <p>Tus sedes, tus clases y tus avisos conectados. Cada alumno sabe dónde y cuándo entrenar, y tu equipo también.</p>
       </div>
-      <div class="card">
-        <div class="ico">🔔</div>
-        <h3>Comunidad activa</h3>
-        <p>Inscripciones, avisos, mensajería y notificaciones para que nadie se pierda una clase.</p>
+      <div class="pillar">
+        <div class="n">03</div>
+        <h3>Progreso</h3>
+        <p>Graduaciones, cinturones e historial siempre a la vista. El camino de cada alumno queda guardado y se comparte.</p>
+      </div>
+      <div class="pillar">
+        <div class="n">04</div>
+        <h3>Identidad</h3>
+        <p>Tu logo y tu nombre adelante. El software queda de fondo, como tiene que ser: la academia sigue siendo la academia.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SIGNIFICADO -->
-<section id="significado">
+<!-- ============ DOS MIRADAS ============ -->
+<section id="miradas">
   <div class="wrap">
-    <div class="sec-kicker">02 · Qué significa</div>
-    <h2>El nombre detrás<br>de la marca</h2>
+    <div class="sec-head">
+      <div class="eyebrow">Un mismo día, dos miradas</div>
+      <h2>El alumno y el responsable ven <span class="accent">la misma academia</span>.</h2>
+      <p class="lead">Cada uno con lo que necesita. Nada de más, nada de menos.</p>
+    </div>
 
-    <div class="name-grid">
-      <div class="name-card kutral">
-        <h3>KUTRAL</h3>
-        <p>Del mapudungun: <strong style="color:#f5f5f5">«fuego»</strong>. Es la llama que nos representa: energía, movimiento y comunidad que prende junto. De ahí sale la flama del logo.</p>
-      </div>
-      <div class="name-card">
-        <h3>LABS</h3>
-        <p>Laboratorio: lugar donde probamos, construimos y lanzamos. No vendemos una idea: la ponemos a prueba hasta que funciona de verdad.</p>
-      </div>
+    <div class="miradas">
+      <article class="mirada">
+        <div class="role">El alumno</div>
+        <h3>Su camino, en el celular</h3>
+
+        <div class="mini-ui" role="img" aria-label="Ejemplo de perfil de alumno en la app">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="mini-user">
+            <div class="av">AL</div>
+            <div><strong>ALUMNO</strong><span>Academia · Sede Centro</span></div>
+          </div>
+          <div class="mini-row"><span>Asistencias</span><b>10 este mes</b></div>
+          <div class="mini-row"><span>Modalidad</span><b>Ambas</b></div>
+          <div class="mini-row"><span>Cuota</span><b>Al día</b></div>
+          <div class="mini-belt">
+            <span class="chip" style="background:#2f63c8">AZUL</span>
+            <span class="arrow">→</span>
+            <span class="chip" style="background:#7a3fd0">MORADO</span>
+            <span>graduación registrada</span>
+          </div>
+        </div>
+
+        <ul>
+          <li>Entra a clase y marca su asistencia.</li>
+          <li>Ve su progreso e historial de cinturones.</li>
+          <li>Tiene su cuota y vencimientos a la vista.</li>
+          <li>Recibe los avisos de su sede.</li>
+        </ul>
+      </article>
+
+      <article class="mirada">
+        <div class="role">El responsable</div>
+        <h3>Todo lo que hay que resolver</h3>
+
+        <div class="shot-frame">
+          <img src="img/ikigai_panel.webp" alt="Panel del responsable con alumnos, asistencia y cuotas" width="1200" height="873" loading="lazy">
+        </div>
+        <p class="cap">Panel de la sede · datos de ejemplo</p>
+
+        <ul>
+          <li>Quién entrenó hoy y qué cuotas vencen.</li>
+          <li>Altas, pagos y graduaciones para aprobar.</li>
+          <li>Reportes para Excel en un toque.</li>
+          <li>Una sede o toda la red, desde el mismo panel.</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- APPS -->
+<!-- ============ APPS ============ -->
 <section id="apps">
   <div class="wrap">
-    <div class="sec-kicker">03 · Nuestros proyectos</div>
-    <h2>Apps que ya están<br>en uso real</h2>
-    <p class="lead">Nacieron resolviendo problemas nuestros. Hoy las usan otras comunidades.</p>
+    <div class="sec-head">
+      <div class="eyebrow">Nuestros proyectos</div>
+      <h2>Apps que ya están <span class="accent">en uso real</span>.</h2>
+      <p class="lead">Nacieron resolviendo problemas nuestros. Hoy las usan otras comunidades, todos los días.</p>
+    </div>
 
     <div class="app">
-      <div class="shot"><img src="img/ikigai_panel.png" alt="Ikigai Viedma"></div>
+      <div class="shot"><img src="img/ikigai_panel.webp" alt="Panel de Ikigai Viedma" width="1200" height="873" loading="lazy"></div>
       <div>
         <div class="role">Artes marciales</div>
         <h3>Ikigai Viedma</h3>
-        <p>Sistema integral de gestión para academia de Jiu-Jitsu Brasileño: alumnos, profesores, cuotas, asistencia con QR, horarios, biblioteca de videos y reportes.</p>
+        <p>Gestión integral para una academia de Jiu-Jitsu: alumnos, profesores, cuotas, asistencia con QR, horarios, biblioteca de videos y reportes.</p>
+        <div class="stats">
+          <div><b>56</b> alumnos activos</div>
+          <div><b>18</b> clases por semana</div>
+        </div>
         <span class="tag">Android APK + PWA</span>
-        <div class="cta-row" style="justify-content:flex-start;margin-top:22px">
-          <a class="btn btn-primary" href="https://ikigai-viedma.onrender.com/app" target="_blank" rel="noopener">Probar Ikigai</a>
+        <div class="cta-row" style="margin-top:20px">
+          <a class="btn btn-primary btn-sm" href="https://ikigai-viedma.onrender.com/app" target="_blank" rel="noopener">Probar Ikigai</a>
         </div>
       </div>
     </div>
 
     <div class="app">
-      <div class="shot"><img src="img/nexo_panel.png" alt="Nexo Madryn"></div>
+      <div class="shot"><img src="img/nexo_panel.webp" alt="Panel de Nexo Madryn" width="1100" height="800" loading="lazy"></div>
       <div>
         <div class="role">Comunidad</div>
         <h3>Nexo Madryn</h3>
-        <p>Plataforma de gestión y conexión para una comunidad en Puerto Madryn: inscripciones, actividades y comunicación en un solo espacio.</p>
+        <p>Gestión y conexión para una comunidad en Puerto Madryn: inscripciones, actividades, alumnos y comunicación en un solo espacio.</p>
+        <div class="stats">
+          <div><b>95</b> alumnos activos</div>
+          <div><b>15</b> clases por semana</div>
+        </div>
         <span class="tag">Web + nube</span>
-        <div class="cta-row" style="justify-content:flex-start;margin-top:22px">
-          <a class="btn btn-primary" href="https://nexo-madryn.onrender.com" target="_blank" rel="noopener">Probar Nexo</a>
+        <div class="cta-row" style="margin-top:20px">
+          <a class="btn btn-primary btn-sm" href="https://nexo-madryn.onrender.com" target="_blank" rel="noopener">Probar Nexo</a>
         </div>
       </div>
     </div>
 
     <div class="app">
-      <div class="shot"><img src="img/bambu_panel.png" alt="Espacio Bambú"></div>
+      <div class="shot"><img src="img/bambu_panel.webp" alt="Panel de Espacio Bambú" width="785" height="933" loading="lazy"></div>
       <div>
         <div class="role">Bienestar</div>
         <h3>Espacio Bambú</h3>
-        <p>Aplicación para la gestión de un espacio de bienestar: clases, agenda, alumnos y contenido para expertos, con buscador de videos guiados.</p>
+        <p>Gestión para un espacio de bienestar: clases, agenda, alumnos y contenido guiado, con buscador de videos para quienes entrenan.</p>
         <span class="tag">Web + nube</span>
-        <div class="cta-row" style="justify-content:flex-start;margin-top:22px">
-          <a class="btn btn-primary" href="https://espacio-bambu.onrender.com" target="_blank" rel="noopener">Probar Bambú</a>
+        <div class="cta-row" style="margin-top:20px">
+          <a class="btn btn-primary btn-sm" href="https://espacio-bambu.onrender.com" target="_blank" rel="noopener">Probar Bambú</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ORIGEN -->
-<section id="origen">
+<!-- ============ TIMER ============ -->
+<section id="timer" class="timer-sec">
   <div class="wrap">
-    <div class="sec-kicker">04 · De dónde venimos</div>
-    <h2>Nació resolviendo<br>problemas reales</h2>
-    <p class="lead">Empezamos en el gimnasio: anotar alumnos, cobros y rutinas a mano. Armamos la primera app para nosotros y funcionó. Después la pidieron otras academias.</p>
+    <div class="timer-head">
+      <div>
+        <div class="timer-badge">Nuevo · Temporizador APK</div>
+        <h2 style="margin-top:14px">El timer de rounds <br><span class="accent">que pedía el tatami</span>.</h2>
+      </div>
+      <p class="lead">Lo armamos para entrenar sin mirar el reloj: bloques listos, trabajo y descanso a tu medida, y sonido para saber cuándo arranca y cuándo termina.</p>
+    </div>
 
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-year">2026 · El origen</div>
-        <p>La primera app, para nuestra academia.</p>
+    <div class="timer-features">
+      <div class="tfeat">
+        <div class="ic">⏱️</div>
+        <h3>Bloques listos</h3>
+        <p>5:00 / 1:00, 2:00 / 0:30 y más. Elegís y arranca.</p>
       </div>
-      <div class="tl-item">
-        <div class="tl-year">2026 · La expansión</div>
-        <p>Ikigai Viedma y Nexo Madryn toman forma.</p>
+      <div class="tfeat">
+        <div class="ic">🎛️</div>
+        <h3>A tu medida</h3>
+        <p>Editás rondas, tiempo de trabajo y descanso como los necesites.</p>
       </div>
-      <div class="tl-item">
-        <div class="tl-year">2026 · Hoy</div>
-        <p>KUTRAL LABS: todo lo que vamos construyendo, en un solo lugar.</p>
+      <div class="tfeat">
+        <div class="ic">🔔</div>
+        <h3>Sonido o silencio</h3>
+        <p>Vos elegís cómo avisa cada cambio. Sin sorpresas.</p>
       </div>
+      <div class="tfeat">
+        <div class="ic">📴</div>
+        <h3>Sin internet</h3>
+        <p>Es un APK que funciona offline. Ideal para el dojo y el viaje.</p>
+      </div>
+    </div>
+
+    <div class="timer-cta">
+      <a class="btn btn-primary" href="https://wa.me/542920205935?text=Hola%20Kutral%20Labs%2C%20quiero%20el%20temporizador%20de%20rounds" target="_blank" rel="noopener">Pedí el APK</a>
+      <span class="timer-note">Te lo pasamos por WhatsApp, con las instrucciones de instalación.</span>
+    </div>
+
+    <div class="timer-gallery">
+      <figure class="tcard">
+        <img src="img/timer_menu.webp" alt="Menú del temporizador con bloques de entrenamiento" width="1100" height="520" loading="lazy">
+        <figcaption><b>Elegís el bloque</b>5:00 / 1:00, 2:00 / 0:30 o el tuyo.</figcaption>
+      </figure>
+      <figure class="tcard">
+        <img src="img/timer_trabajo.webp" alt="Temporizador en modo trabajo con cuenta regresiva" width="1100" height="520" loading="lazy">
+        <figcaption><b>Trabajo y descanso</b>Rondas claras, sin sacar el celular.</figcaption>
+      </figure>
+      <figure class="tcard">
+        <img src="img/timer_prep.webp" alt="Pantalla de preparación del temporizador" width="1100" height="520" loading="lazy">
+        <figcaption><b>Preparate</b>Aviso antes de arrancar cada round.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<!-- NUMEROS -->
-<section id="numeros">
+<!-- ============ CÓMO EMPIEZAS ============ -->
+<section id="como">
   <div class="wrap">
-    <div class="sec-kicker">Social proof</div>
-    <h2>Números reales,<br>no promesas</h2>
-    <p class="lead">Apps usadas por academias reales. Datos de producción, no de presentación.</p>
-    <div class="numbers-grid">
-      <div class="number-card"><div class="num">151</div><div class="lbl">alumnos activos</div></div>
-      <div class="number-card"><div class="num">33</div><div class="lbl">clases por semana</div></div>
-      <div class="number-card"><div class="num">3</div><div class="lbl">apps en uso</div></div>
-      <div class="number-card"><div class="num">2026</div><div class="lbl">en producción</div></div>
+    <div class="sec-head">
+      <div class="eyebrow">Cómo empezás</div>
+      <h2>De la planilla a la app <span class="accent">en tres pasos</span>.</h2>
+      <p class="lead">Sin migraciones eternas ni equipos de sistemas. Lo hacemos con vos.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Hablás con nosotros</h3>
+        <p>Nos contás cómo funciona tu academia y qué necesitás resolver primero.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Cargamos tus datos</h3>
+        <p>Alumnos, clases, horarios y cuotas. Te acompañamos en la mudanza.</p>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Empezás a usarla</h3>
+        <p>Panel para el equipo, celular para los alumnos. Y el timer, si entrenás.</p>
+      </div>
+    </div>
+
+    <div class="cta-row steps-cta">
+      <a class="btn btn-primary" href="https://wa.me/542920205935?text=Hola%20Kutral%20Labs%2C%20quiero%20empezar%20con%20mi%20app" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      <a class="btn btn-ghost" href="#contacto">Dejar una consulta</a>
     </div>
   </div>
 </section>
 
-<!-- CONTACTO -->
+<!-- ============ FAQ ============ -->
+<section id="preguntas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Lo que suelen preguntar <span class="accent">antes de decidir</span>.</h2>
+    </div>
+
+    <div class="faq">
+      <details>
+        <summary>¿Qué es Kutral Labs?</summary>
+        <p>Somos un laboratorio de software para academias y comunidades. Hacemos apps de gestión —alumnos, cuotas, asistencia, graduaciones— y herramientas para entrenar, como el temporizador de rounds. Todo nació resolviendo problemas de nuestra propia academia.</p>
+      </details>
+      <details>
+        <summary>¿Sirve para una sola academia o para varias sedes?</summary>
+        <p>Para las dos. Podés usar la app en una sede o en una red completa, con perfiles distintos para responsables, profesores y alumnos. Cada sede ve lo suyo.</p>
+      </details>
+      <details>
+        <summary>¿Los alumnos tienen que bajar una app?</summary>
+        <p>No es obligatorio. Los alumnos entran desde el celular con un enlace, sin instalar nada. Si querés algo más cómodo, también podemos preparar una app instalable.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se manejan las cuotas y los pagos?</summary>
+        <p>La app registra los pagos y muestra vencimientos, al día y pendientes. No intermedia tu plata ni se queda con comisiones: vos cobrás como ya lo hacés, y el sistema ordena el estado de cada alumno.</p>
+      </details>
+      <details>
+        <summary>¿El temporizador es aparte de las apps?</summary>
+        <p>Sí. Es un APK independiente para Android, pensado para entrenar: funciona sin internet y se pide por WhatsApp. No necesitás usar la gestión para usarlo.</p>
+      </details>
+      <details>
+        <summary>¿Los datos de mi academia son privados?</summary>
+        <p>Cada sede ve solo su información: sus alumnos, sus cuotas y sus graduaciones. Nadie fuera de tu equipo accede a tus datos.</p>
+      </details>
+      <details>
+        <summary>¿Puedo probarlo antes de contratar?</summary>
+        <p>Sí. Pedí una demo y te mostramos la app con datos de ejemplo o con los tuyos. Así ves cómo se adapta a tu academia antes de decidir.</p>
+      </details>
+      <details>
+        <summary>¿Cómo empiezo?</summary>
+        <p>Escribinos por WhatsApp o dejá tu consulta en el formulario. Coordinamos una llamada corta, entendemos qué necesitás y te pasamos una propuesta concreta.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
 <section id="contacto">
   <div class="wrap">
-    <div class="sec-kicker">05 · Contacto</div>
-    <h2>¿Tu comunidad necesita<br>su propia app?</h2>
-    <p class="lead">Contanos qué problema querés resolver y te respondemos con una propuesta.</p>
-    <div class="cta-row">
+    <div class="eyebrow">Contacto</div>
+    <h2>Tu academia ya funciona.<br>Tu software debería <span class="accent">estar a la altura</span>.</h2>
+    <p class="lead">Contanos qué querés resolver y te respondemos con una propuesta. Escribinos y armamos tu app.</p>
+
+    <div class="cta-row" style="justify-content:center">
       <a class="btn btn-primary" href="https://wa.me/542920205935?text=Hola%20Kutral%20Labs%2C%20quiero%20consultar%20por%20una%20app" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn btn-ghost" href="https://www.instagram.com/kutral.labs/" target="_blank" rel="noopener">Instagram @kutral.labs</a>
     </div>
 
     <form action="mailto:isaiasreyesbjj@gmail.com" method="POST" enctype="text/plain" class="contact-form">
-      <input type="text" name="nombre" placeholder="Tu nombre" required>
-      <input type="email" name="email" placeholder="Tu email" required>
-      <textarea name="mensaje" rows="4" placeholder="¿Qué necesitas para tu academia o comunidad?" required></textarea>
+      <label for="nombre" class="sr-only">Tu nombre</label>
+      <input id="nombre" type="text" name="nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <label for="email" class="sr-only">Tu email</label>
+      <input id="email" type="email" name="email" placeholder="Tu email" autocomplete="email" required>
+      <label for="mensaje" class="sr-only">Tu consulta</label>
+      <textarea id="mensaje" name="mensaje" rows="4" placeholder="¿Qué necesitás para tu academia o comunidad?" required></textarea>
       <button type="submit" class="btn btn-primary">Enviar consulta</button>
+      <p class="form-note">Se abre tu correo con el mensaje listo para enviar.</p>
     </form>
   </div>
 </section>
+</main>
 
+<!-- ============ FOOTER ============ -->
 <footer>
-  <div class="brand">KUTRAL LABS</div>
-  <p>Fuego que prende junto · <a href="https://www.instagram.com/kutral.labs/" target="_blank" rel="noopener">@kutral.labs</a></p>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">KUTRAL <span>LABS</span></div>
+        <p>Fuego que prende junto · Viedma, Río Negro</p>
+      </div>
+      <div class="foot-links">
+        <a href="#apps">Apps</a>
+        <a href="#timer">Temporizador</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="https://www.instagram.com/kutral.labs/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/542920205935" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 KUTRAL LABS. Todos los derechos reservados.</span>
+      <span>Contacto: <a href="mailto:isaiasreyesbjj@gmail.com">isaiasreyesbjj@gmail.com</a></span>
+    </div>
+  </div>
 </footer>
 
 <a class="whatsapp-float" href="https://wa.me/542920205935?text=Hola%20Kutral%20Labs%2C%20quiero%20consultar%20por%20una%20app" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">💬</a>
